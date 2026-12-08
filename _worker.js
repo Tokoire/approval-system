@@ -1,5 +1,5 @@
-const APPLICANT_NAME = '蔡朋成';
-const APPROVER_NAME = '李佳恒';
+const APPLICANT_NAME = '蔡';
+const APPROVER_NAME = '李';
 const DEFAULT_CATEGORIES = ['经费申请', '物资申请', '活动申请', '请假申请', '权限申请', '其他申请'];
 const MAX_IMAGE_COUNT = 3;
 const MAX_IMAGE_CHARS = 480000;
@@ -35,12 +35,17 @@ function parseImages(value) {
   }
 }
 
+// 只向网页/API 返回姓氏，不暴露旧数据库中已有记录的完整姓名。
+function displaySurname(name) {
+  return Array.from(String(name ?? '').trim())[0] || '';
+}
+
 function rowToItem(row, includeImages = true) {
   return {
     id: row.id,
     displayId: row.display_id,
-    applicant: row.applicant,
-    approver: row.approver,
+    applicant: displaySurname(row.applicant),
+    approver: displaySurname(row.approver),
     title: row.title,
     category: row.category,
     urgency: row.urgency,
@@ -50,7 +55,7 @@ function rowToItem(row, includeImages = true) {
     feedback: row.feedback,
     createdAt: row.created_at,
     reviewedAt: row.reviewed_at,
-    timeline: parseTimeline(row.timeline),
+    timeline: parseTimeline(row.timeline).map(t => ({...t, actor: displaySurname(t.actor)})),
     images: includeImages ? parseImages(row.images) : []
   };
 }

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>审批端｜李佳恒</title>
+  <title>审批端｜李</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container">
       <div class="brand"><div class="logo">审</div><div>在线申请审批系统</div></div>
-      <div class="user"><span class="role">审批方</span><div class="avatar">李</div><strong>李佳恒</strong></div>
+      <div class="user"><span class="role">审批方</span><div class="avatar">李</div><strong>李</strong></div>
     </div>
   </header>
 
@@ -21,7 +21,7 @@
         <div><div class="love-label">今天是爱老婆的</div><strong id="loveDays">第 0 天</strong><div class="love-since">从 2026 年 9 月 30 日开始</div></div>
       </div>
       <h1>申请审核工作台</h1>
-      <p>查看蔡朋成提交的申请，填写审核理由并选择“审核通过”或“审核不通过”。</p>
+      <p>查看申请方（蔡）提交的申请，填写审核理由并选择“审核通过”或“审核不通过”。</p>
     </section>
 
     <section class="grid">
@@ -37,7 +37,7 @@
     </section>
 
     <section class="card manage-card">
-      <div class="card-header"><h2>申请类型管理</h2><p>新增或删除申请类型。修改后，蔡朋成申请端会自动同步。</p></div>
+      <div class="card-header"><h2>申请类型管理</h2><p>新增或删除申请类型。修改后，申请端（蔡）会自动同步。</p></div>
       <div class="card-body">
         <div class="category-add-row">
           <input id="newCategory" maxlength="40" placeholder="例如：出行申请" />
@@ -68,6 +68,7 @@ function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); set
 function statusText(s){ return s==='pending'?'待审批':s==='approved'?'已通过':'未通过'; }
 function fmt(t){ return t?new Date(t).toLocaleString('zh-CN',{hour12:false}):'-'; }
 function esc(s=''){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+function visibleSurname(name=''){ return Array.from(String(name ?? '').trim())[0] || '—'; }
 function safeImageSrc(src=''){ return /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src) ? src : ''; }
 
 function updateLoveCounter(){
@@ -137,7 +138,7 @@ function renderDetail(x){
   detailEl.innerHTML=`
     <div class="detail-grid">
       <div class="k">申请编号</div><div class="v"><strong>${esc(x.displayId)}</strong></div>
-      <div class="k">申请人</div><div class="v">${esc(x.applicant)}</div>
+      <div class="k">申请人</div><div class="v">${esc(visibleSurname(x.applicant))}</div>
       <div class="k">标题</div><div class="v">${esc(x.title)}</div>
       <div class="k">类型</div><div class="v">${esc(x.category)}</div>
       <div class="k">紧急程度</div><div class="v">${esc(x.urgency)}</div>
@@ -158,7 +159,7 @@ function renderDetail(x){
     `}
     <div class="divider"></div>
     <h3 style="margin-top:0">流程记录</h3>
-    <div class="timeline">${(x.timeline||[]).map(t=>`<div class="timeline-row"><div class="dot"></div><div><strong>${esc(t.actor)}</strong> · ${fmt(t.at)}<div class="meta">${esc(t.note)}</div></div></div>`).join('')}</div>`;
+    <div class="timeline">${(x.timeline||[]).map(t=>`<div class="timeline-row"><div class="dot"></div><div><strong>${esc(visibleSurname(t.actor))}</strong> · ${fmt(t.at)}<div class="meta">${esc(t.note)}</div></div></div>`).join('')}</div>`;
 
   const feedbackEl=document.getElementById('feedback');
   if(feedbackEl){ feedbackEl.addEventListener('input',()=>{ feedbackDrafts[x.id]=feedbackEl.value; }); }
